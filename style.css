@@ -1,0 +1,727 @@
+:root {
+    /* Colors */
+    --color-dark: #2B2421;
+    /* Dark Chocolate/Blackish from reference */
+    --color-dark-lighter: #3D3330;
+    --color-cream: #F9F7F2;
+    /* Off-white background */
+    --color-white: #FFFFFF;
+    --color-gold: #C69C6D;
+    /* Accent gold/brown */
+    --color-gold-hover: #B0885C;
+    --color-text-main: #2B2421;
+    --color-text-muted: #666666;
+    --color-text-light: #E0E0E0;
+
+    /* Fonts */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+
+    /* Spacing */
+    --container-width: 1280px;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text-main);
+    background-color: var(--color-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1 em,
+h2 em {
+    font-style: italic;
+    font-family: var(--font-serif);
+    /* Ensure italics use serif */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.2s;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #000;
+    transform: translateY(-2px);
+}
+
+.btn-light-outline {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    border: 1px solid transparent;
+}
+
+.btn-light-outline:hover {
+    background-color: var(--color-cream);
+}
+
+.btn-text {
+    background: transparent;
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-text:hover {
+    border-color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Header */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 0;
+    background: transparent;
+    /* Assuming hero image goes behind */
+}
+
+/* If the reference has a white header stick to top, we can adjust. 
+   Looking at screenshot 1, the header is white/cream. */
+.header {
+    position: relative;
+    background-color: var(--color-white);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.logo-text h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: -4px;
+    font-family: var(--font-sans);
+    /* Looks like sans in screenshot logo text */
+}
+
+.logo-text span {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: none;
+    /* Mobile first */
+}
+
+.header-actions {
+    display: none;
+    align-items: center;
+    gap: 24px;
+}
+
+.phone-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-menu-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (min-width: 992px) {
+    .nav-menu {
+        display: flex;
+        gap: 24px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--color-text-muted);
+    }
+
+    .nav-menu a:hover {
+        color: var(--color-dark);
+    }
+
+    .header-actions {
+        display: flex;
+    }
+
+    .mobile-menu-toggle {
+        display: none;
+    }
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 85vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--color-white);
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(43, 36, 33, 0.8) 0%, rgba(43, 36, 33, 0.4) 50%, rgba(43, 36, 33, 0.1) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding-bottom: 80px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 800px;
+}
+
+.hero-title em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 5rem;
+    }
+}
+
+/* Hero Features */
+.hero-features {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(43, 36, 33, 0.85);
+    /* Semi-transparent dark header */
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 24px 0;
+    color: var(--color-white);
+    z-index: 10;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-item i {
+    font-size: 1.25rem;
+    opacity: 0.7;
+}
+
+/* Benefits Section */
+.section-benefits {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+@media (min-width: 768px) {
+    .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.benefit-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+    position: relative;
+}
+
+/* Just a simple decoration for icon */
+.icon-box::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--color-cream);
+    border-radius: 50%;
+    /* Circle backing in ref? No, just icon. */
+    /* Wait, ref shows icons inside a simple space. Let's stick to clean icons */
+    display: none;
+}
+
+/* Ref shows icon inside a small box or just simple. 1st ref: simple icons. 3rd ref: layout cards. */
+
+.benefit-card h3 {
+    font-family: var(--font-sans);
+    /* Ref uses sans for these checks */
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--color-dark);
+}
+
+.benefit-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Why Section */
+.section-why {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+    /* Or cream if needed */
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .split-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-gold);
+    /* Or dark if cleaner */
+    margin-bottom: 16px;
+    position: relative;
+    padding-left: 40px;
+}
+
+.eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 30px;
+    height: 1px;
+    background-color: currentColor;
+}
+
+.section-why h2 {
+    font-size: 3rem;
+    margin-bottom: 32px;
+}
+
+.section-why p {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: 32px;
+}
+
+.image-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.image-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.image-card:hover img {
+    transform: scale(1.05);
+}
+
+.card-1 {
+    /* Taller */
+    aspect-ratio: 3/4;
+}
+
+.card-2 {
+    /* Shorter/landscape */
+    aspect-ratio: 4/5;
+    margin-top: 40px;
+    /* Offset effect */
+}
+
+.floating-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+/* Ritual Section (Dark) */
+.section-ritual {
+    background-color: #26201D;
+    /* Dark brown background color from ref */
+    padding: 100px 0;
+    color: var(--color-white);
+}
+
+.center {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.center .eyebrow {
+    display: inline-block;
+    padding-left: 0;
+    margin-bottom: 16px;
+}
+
+.center .eyebrow::before {
+    display: none;
+}
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-gray {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+}
+
+.step-item {
+    flex: 1;
+    min-width: 200px;
+    /* On mobile stack them */
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--color-dark-lighter);
+    /* Slightly lighter than bg */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--color-white);
+    position: relative;
+    transition: all 0.3s;
+}
+
+.step-item:hover .step-circle {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    transform: scale(1.1);
+}
+
+.step-number {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    background-color: #A35E2D;
+    /* Rusty orange accent from ref */
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.step-item h4 {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.step-item p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* Connecting line design attempt */
+.step-line {
+    display: none;
+    /* Hard to do responsively with flex, stick to simple circles or use absolute if needed */
+}
+
+@media (min-width: 992px) {
+
+    /* Add connecting lines */
+    .step-item::after {
+        content: '';
+        position: absolute;
+        top: 40px;
+        /* Center of circle */
+        right: -50%;
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: -1;
+    }
+
+    .step-item:last-child::after {
+        display: none;
+    }
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-white);
+    padding: 40px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-dark);
+}
+
+.copyright {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.made-by {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-why h2 {
+        font-size: 2rem;
+    }
+
+    .step-item::after {
+        display: none;
+    }
+
+    .process-steps {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
